@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Flor de Código</title>
+  <meta name="description" content="Um lírio desenhado com caracteres que cresce e desabrocha enquanto o próprio código aparece sendo digitado.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+  <script>if (location.protocol === 'file:') document.documentElement.classList.add('em-arquivo');</script>
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <main class="app">
+    <section class="arte" aria-label="Animação da flor">
+      <canvas id="tela" aria-label="Lírio desenhado com caracteres. Arraste para girar e toque para soltar uma onda de luz."></canvas>
+
+      <div class="barra" role="toolbar" aria-label="Controles">
+        <button id="recomecar" type="button" aria-label="Recomeçar (R)" title="Recomeçar (R)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4.5H9"/></svg>
+        </button>
+        <button id="pausar" type="button" aria-label="Pausar (espaço)" title="Pausar (espaço)">
+          <svg class="icone-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+          <svg class="icone-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+        </button>
+        <button id="novo" type="button" aria-label="Novo arranjo (N)" title="Novo arranjo (N)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01"/></svg>
+        </button>
+        <button id="abrir-ajustes" type="button" aria-label="Personalizar (C)" title="Personalizar (C)" aria-expanded="false" aria-controls="ajustes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+        </button>
+        <button id="tela-cheia" type="button" aria-label="Tela cheia (F)" title="Tela cheia (F)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+        </button>
+      </div>
+
+      <div class="ajustes" id="ajustes" hidden>
+        <h2>Cor</h2>
+        <div class="cores" id="cores"></div>
+        <h2><label for="flores">Flores: <span id="flores-valor">3</span></label></h2>
+        <input id="flores" type="range" min="1" max="5" step="1" value="3">
+        <button id="novo-ajustes" class="botao-texto" type="button">Novo arranjo</button>
+        <p class="atalhos">Espaço pausa · R recomeça · N novo arranjo · F tela cheia</p>
+      </div>
+
+      <p class="dica" id="dica">Arraste para girar · toque nas pétalas</p>
+      <p class="aviso-arquivo">Abra por um servidor (veja o README) ou pelo link do GitHub Pages: o navegador não roda módulos direto do arquivo.</p>
+    </section>
+
+    <section class="codigo" aria-label="Código da flor sendo digitado">
+      <div class="titulo">github.com/santoszlx/flor-de-codigo</div>
+      <div class="linhas" id="linhas" aria-hidden="true"></div>
+    </section>
+  </main>
+  <noscript><p class="aviso-arquivo">Ative o JavaScript para ver a flor.</p></noscript>
+</body>
+</html>
